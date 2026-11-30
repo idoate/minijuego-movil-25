@@ -12,11 +12,14 @@ export function fechaSimulada() {
   return /^\d{4}-\d{2}-\d{2}$/.test(simulada ?? '') ? simulada : null
 }
 
-// 'AAAA-MM-DD' en la hora local del móvil, salvo que se simule otra.
+// Cada día se abre a las 22:00 del día anterior, no a medianoche.
+const ADELANTO_HORAS = 2
+
+// 'AAAA-MM-DD' en la hora local del móvil (adelantada), salvo que se simule otra.
 export function hoy() {
   const simulada = fechaSimulada()
   if (simulada) return simulada
-  const d = new Date()
+  const d = new Date(Date.now() + ADELANTO_HORAS * 60 * 60 * 1000)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
