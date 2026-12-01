@@ -12,8 +12,8 @@ export function fechaSimulada() {
   return /^\d{4}-\d{2}-\d{2}$/.test(simulada ?? '') ? simulada : null
 }
 
-// Cada día se abre a las 22:00 del día anterior, no a medianoche.
-const ADELANTO_HORAS = 2
+// Cada día se abre a las 19:00 del día anterior, no a medianoche (la sorpresa final, el 1-dic a las 19:00).
+const ADELANTO_HORAS = 5
 
 // 'AAAA-MM-DD' en la hora local del móvil (adelantada), salvo que se simule otra.
 export function hoy() {
