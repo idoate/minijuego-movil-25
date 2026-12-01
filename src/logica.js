@@ -12,8 +12,11 @@ export function fechaSimulada() {
   return /^\d{4}-\d{2}-\d{2}$/.test(simulada ?? '') ? simulada : null
 }
 
-// Cada día se abre a las 19:00 del día anterior, no a medianoche (la sorpresa final, el 1-dic a las 19:00).
-const ADELANTO_HORAS = 5
+// Cada día se abre a las 22:00 del día anterior, no a medianoche.
+const ADELANTO_HORAS = 2
+
+// La sorpresa final se adelanta aún más: el 1-dic a las 19:00, hora del móvil.
+const APERTURA_FINAL = new Date(2026, 11, 1, 19)
 
 // 'AAAA-MM-DD' en la hora local del móvil (adelantada), salvo que se simule otra.
 export function hoy() {
@@ -21,6 +24,10 @@ export function hoy() {
   if (simulada) return simulada
   const d = new Date(Date.now() + ADELANTO_HORAS * 60 * 60 * 1000)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+export function finalAbierta(hoy) {
+  return hoy >= FINAL.fecha || (!fechaSimulada() && new Date() >= APERTURA_FINAL)
 }
 
 // Minúsculas, sin acentos ni espacios.

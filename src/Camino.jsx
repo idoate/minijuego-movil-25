@@ -3,7 +3,7 @@ import Fondo from './Fondo.jsx'
 import { Perro } from './juegos/Summer.jsx'
 import { ladrar } from './juegos/ladrido.js'
 import { DIAS, FINAL, MALETA } from './contenido.js'
-import { estadoEtapa, fechaCorta, paradaActual } from './logica.js'
+import { estadoEtapa, fechaCorta, finalAbierta, paradaActual } from './logica.js'
 
 // Salida, 7 paradas y meta, en zigzag de arriba abajo (viewBox 360×1000).
 const PUNTOS = [
@@ -74,7 +74,7 @@ export default function Camino({ hoy, progreso, onAbrir }) {
       ))}
 
       <Cartel x={280} y={833} abierto={hoy >= MALETA.fecha} onAbrir={() => onAbrir('maleta')} />
-      <Meta punto={PUNTOS[8]} abierta={hoy >= FINAL.fecha} onAbrir={() => onAbrir('final')} />
+      <Meta punto={PUNTOS[8]} abierta={finalAbierta(hoy)} onAbrir={() => onAbrir('final')} />
       <El x={PUNTOS[8].x + 50} y={PUNTOS[8].y + 22} />
       <Leyre ref={leyreRef} x={punto.x + lado} y={punto.y + (actual === -1 ? 26 : 25)} />
       <SummerPaseando alterado={progreso.enSalida} onTocar={() => { ladrar(2); onAbrir('summer') }} />

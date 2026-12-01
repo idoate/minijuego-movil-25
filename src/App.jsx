@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Camino from './Camino.jsx'
 import { CONTRASENA, DIAS, FINAL, INICIO, MALETA, MENSAJE_INICIAL, SUMMER } from './contenido.js'
-import { estadoEtapa, fechaLarga, fechaSimulada, guardarProgreso, hoy, leerProgreso, normalizar } from './logica.js'
+import { estadoEtapa, fechaLarga, fechaSimulada, finalAbierta, guardarProgreso, hoy, leerProgreso, normalizar } from './logica.js'
 import Ahorcado from './juegos/Ahorcado.jsx'
 import Brujula from './juegos/Brujula.jsx'
 import Maleta from './juegos/Maleta.jsx'
@@ -97,7 +97,7 @@ export default function App() {
 
       {tarjeta === 'final' && (
         <Tarjeta onCerrar={() => setTarjeta(null)}>
-          {fecha >= FINAL.fecha ? <Final /> : <Espera texto={`Aquí te espero el ${fechaLarga(FINAL.fecha)}.`} />}
+          {finalAbierta(fecha) ? <Final /> : <Espera texto={`Aquí te espero el ${fechaLarga(FINAL.fecha)}.`} />}
         </Tarjeta>
       )}
     </main>
